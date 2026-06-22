@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竞彩网 · 信息卡片介绍</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f0f2f5;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1e2a3a;
+            line-height: 1.6;
+            padding: 2.4rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page-wrap {
+            max-width: 1120px;
+            width: 100%;
+        }
+
+        /* hero 卡片 - 主视觉 */
+        .hero-card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid #e6e9ed;
+            padding: 2.8rem 2.4rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hero-text {
+            flex: 1 1 300px;
+        }
+        .hero-text h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+            color: #0b1a2b;
+        }
+        .hero-text .subhead {
+            font-size: 1.1rem;
+            color: #4b5b6d;
+            margin-bottom: 0.9rem;
+            border-left: 4px solid #2c7be5;
+            padding-left: 1rem;
+        }
+        .hero-text p {
+            color: #3a4b5e;
+            max-width: 540px;
+        }
+        .hero-visual {
+            flex: 0 0 120px;
+            height: 120px;
+            background: #eef3fa;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #2c7be5;
+            box-shadow: inset 0 0 0 1px rgba(44,123,229,0.12);
+            margin-left: 1.5rem;
+        }
+        @media (max-width: 540px) {
+            .hero-card { flex-direction: column; align-items: flex-start; }
+            .hero-visual { margin-left: 0; margin-top: 1rem; align-self: flex-start; }
+        }
+
+        /* 通用卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 2.2rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e4e8ee;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.04);
+            padding: 1.8rem 1.6rem;
+            transition: box-shadow 0.15s, transform 0.1s;
+        }
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transform: translateY(-3px);
+        }
+        .card .icon {
+            font-size: 1.9rem;
+            margin-bottom: 0.6rem;
+            display: inline-block;
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #152b3e;
+        }
+        .card p, .card li {
+            color: #3f4f62;
+            font-size: 0.95rem;
+        }
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 0.6rem;
+        }
+        .card ul li {
+            padding: 0.25rem 0;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+        .card ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #2c7be5;
+        }
+
+        /* 自然链接段落 (卡片式) */
+        .link-block {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e4e8ee;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            padding: 2rem 2.2rem;
+            margin: 1.2rem 0 2.5rem;
+        }
+        .link-block p {
+            margin-bottom: 0.8rem;
+        }
+        .link-block a {
+            color: #1e5bbf;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #9bb7e6;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .link-block a:hover {
+            color: #0d3c82;
+            border-bottom: 1px solid #0d3c82;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e4e8ee;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            padding: 1.8rem 2rem;
+            margin-top: 0.5rem;
+        }
+        .faq-mini h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .faq-item {
+            margin-bottom: 0.9rem;
+        }
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #1e2a3a;
+            margin-bottom: 0.15rem;
+        }
+        .faq-item span {
+            color: #3f4f62;
+            font-size: 0.95rem;
+        }
+        .faq-item + .faq-item {
+            border-top: 1px solid #eef1f5;
+            padding-top: 0.9rem;
+        }
+
+        /* 附注与分隔 */
+        .footnote {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6d7d8e;
+            border-top: 1px solid #dbe0e7;
+            padding-top: 1.8rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #dee4ec;
+            margin: 1.5rem 0 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- hero 主视觉卡片 -->
+    <div class="hero-card">
+        <div class="hero-text">
+            <h1>再次访问 · 常看常新</h1>
+            <div class="subhead">信息聚合与持续关注的落脚点</div>
+            <p>对于习惯深度浏览的用户，<a href="https://zhjingcai.com" style="color:#1e5bbf; text-decoration:none; font-weight:500;">竞彩网</a> 提供的并非一次性资讯，而是一套可反复查阅、跟踪变化的内容体系。从赛事数据到规则解读，每一次回访都能发现新的细节。</p>
+        </div>
+        <div class="hero-visual">⟳</div>
+    </div>
+
+    <!-- 用途卡片 (三列) -->
+    <div class="card-grid">
+        <div class="card">
+            <div class="icon">📋</div>
+            <h3>收藏 · 标记</h3>
+            <p>将常用页面添加至浏览器收藏夹，或利用平台自身的归档功能，为感兴趣的主题建立个人阅览轨迹。不必每次都从头搜索，直达深度内容。</p>
+        </div>
+        <div class="card">
+            <div class="icon">🔄</div>
+            <h3>追踪 · 迭代</h3>
+            <p>规则、赛程、背景知识会随着时间微调。定期回到 <strong>竞彩网</strong> 查看更新，能保持对信息版本的理解同步，避免依据过时内容做判断。</p>
+        </div>
+        <div class="card">
+            <div class="icon">🧩</div>
+            <h3>交叉 · 印证</h3>
+            <p>将不同页面的说明相互对照，是熟悉某一领域的高效方法。通过站内多个入口反复浏览，逐渐拼出完整的知识图景。</p>
+        </div>
+    </div>
+
+    <!-- 适合人群 (两个卡片，附加小提示) -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="card" style="flex: 1 1 200px;">
+            <h3 style="display: flex; gap: 0.4rem;"><span>🎯</span> 适合人群</h3>
+            <ul>
+                <li>习惯将网站作为信息源持续订阅的浏览者</li>
+                <li>需要反复查阅同一份规则或数据的用户</li>
+                <li>注重信息来源一致性、偏好稳定站点的读者</li>
+                <li>希望建立个人知识管理流程的学习者</li>
+            </ul>
+        </div>
+        <div class="card" style="flex: 1 1 200px; background: #f7faff;">
+            <h3 style="display: flex; gap: 0.4rem;"><span>📌</span> 使用场景举例</h3>
+            <ul>
+                <li>复盘时对比历史页面与当前页面的差异</li>
+                <li>将站点链接插入个人笔记或研究文档</li>
+                <li>隔周重新浏览某一专题，观察表述变动</li>
+                <li>推荐给同伴并约定一起收藏同一页面</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 自然链接段落 (强调收藏与回访) -->
+    <div class="link-block">
+        <p><strong>信息环境中的「常驻地」</strong> —— 我们每天接触大量碎片，而一个结构清晰、内容稳定的站点更适合作为长期参考坐标。把 <a href="https://zhjingcai.com">竞彩网</a> 加入浏览器书签栏，等于为自己设置了一处可随时折返的信息锚点。无论是初次接触还是第无数次打开，它都保持一致的叙述逻辑，让注意力集中在内容本身而非频繁适应新界面。</p>
+        <p style="margin-top: 0.8rem;">从收藏到反复阅读之间，往往隔着一条「记得回来」的提醒。不妨在手机或电脑的备忘里留一行字：每周回看一次 <a href="https://zhjingcai.com">竞彩网</a> 的更新板块，作为一种轻量的信息维护习惯。这种低成本的持续关注，恰好是深度理解的基础。</p>
+    </div>
+
+    <!-- FAQ 摘要 + 附加卡片式说明 -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0 0.5rem;">
+        <div class="faq-mini" style="flex: 2 1 280px;">
+            <h3><span>❓</span> FAQ 摘要</h3>
+            <div class="faq-item">
+                <strong>为什么要反复访问同一个站点？</strong>
+                <span>对于知识类或数据类网站，内容会迭代优化，多次浏览能捕捉到版本差异，避免信息滞后。</span>
+            </div>
+            <div class="faq-item">
+                <strong>如何高效利用收藏功能？</strong>
+                <span>建议按主题建立文件夹，将常用页面归类；同时利用浏览器的「阅读列表」暂存待细看的条目。</span>
+            </div>
+            <div class="faq-item">
+                <strong>该站点适合长期跟踪吗？</strong>
+                <span>站点结构稳健，且内容更新有迹可循，很适合作为持续关注的参考源之一。</span>
+            </div>
+        </div>
+        <div class="card" style="flex: 1 1 180px; background: #ffffff;">
+            <div class="icon">🔖</div>
+            <h3>一句话提示</h3>
+            <p style="margin-top: 0.25rem;">把网站当作一本持续修订的手册，每隔一段时间翻到同一章节，你会注意到之前忽略的细节。</p>
+            <hr style="margin: 1rem 0 0.5rem;">
+            <p style="font-size:0.9rem; color:#536477;">收藏 ≠ 拥有，回访才是理解的开始。</p>
+        </div>
+    </div>
+
+    <!-- 底部脚注 (干净分隔) -->
+    <div class="footnote">
+        <span>内容基于公开信息整理 · 页面仅用作介绍与参考</span>
+    </div>
+
+</div>
+</body>
+</html>
